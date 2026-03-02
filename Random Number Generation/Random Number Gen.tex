@@ -1,0 +1,432 @@
+\documentclass{beamer}
+
+% Theme setup
+\usetheme{Madrid}
+\usecolortheme{seahorse}
+\setbeamertemplate{navigation symbols}{} % remove navigation icons
+\setbeamertemplate{footline}{}           % remove footer completely
+
+% Packages
+\usepackage{amsmath, amssymb}
+\usepackage{listings}
+\usepackage{xcolor}
+
+% Title information
+\title[Simulation of Random Numbers]{ACTS 381: Simulation Methods in Actuarial Science}
+\subtitle{Binomial, Negative Binomial, Poisson}
+\author{\Large Gabriel Asare Okyere (PhD) \\
+\medskip
+Prepared by: Prince Atsu Akpabli (TA)}
+\institute{\Large Department of Statistics and Actuarial Science, KNUST}
+\date{\today}
+
+\begin{document}
+	
+	% Title slide
+	\begin{frame}
+		\titlepage
+	\end{frame}
+	
+	
+	\section{Learning Outcomes}
+	\begin{frame}{Learning Outcomes}
+		\begin{block}{By the end of this session, students should be able to:}
+			\begin{itemize}
+				\item Explain the purpose of simulation methods in actuarial science.
+				\item Identify the syntax and parameters of \texttt{rbinom}, \texttt{rnbinom}, and \texttt{rpois}.
+				\item Generate random numbers from Binomial, Negative Binomial, and Poisson distributions in R.
+				\item Compute and compare empirical mean/variance with theoretical values.
+				\item Visualize simulated data using histograms and interpret distributional differences.
+				\item Relate each distribution to actuarial applications (e.g., claim frequency, waiting times, rare events).
+			\end{itemize}
+		\end{block}
+	\end{frame}
+	
+	% --- Binomial Distribution: Syntax and Parameters ---
+% --- Binomial Distribution: Syntax and Parameters ---
+\section{Binomial Distribution}
+\begin{frame}{Binomial Distribution}
+	\begin{block}{Function Syntax}
+		\texttt{rbinom(n, size, prob)}
+	\end{block}
+	
+	\begin{block}{Arguments}
+		\begin{itemize}
+			\item \texttt{n} -- number of random values to generate
+			\item \texttt{size} -- number of trials in each binomial experiment
+			\item \texttt{prob} -- probability of success in each trial
+		\end{itemize}
+	\end{block}
+\end{frame}
+
+% --- Binomial Distribution: Example ---
+\begin{frame}[fragile]{Example}
+	\begin{block}{R Code}
+		\begin{verbatim}
+			# Simulate 10 random draws from Binomial(n=20, p=0.3)
+			binom_samples <- rbinom(n = 10, size = 20, prob = 0.3)
+			binom_samples
+			
+			# Empirical mean of simulated values
+			mean(binom_samples)
+			
+			# Theoretical mean
+			20 * 0.3
+			
+			# Theoretical variance
+			20 * 0.3 * (1 - 0.3)
+		\end{verbatim}
+	\end{block}
+\end{frame}
+
+% --- Binomial Distribution: Lab Exercise ---
+\begin{frame}[fragile]{Lab Exercise}
+	\begin{block}{Tasks}
+		\begin{enumerate}
+			\item Simulate 1000 random draws from Binomial(20, 0.3).
+			\item Compute empirical mean and variance.
+			\item Compare with theoretical mean and variance.
+			\item Plot histogram of simulated values.
+		\end{enumerate}
+	\end{block}
+\end{frame}
+
+\begin{frame}[fragile]{Solution}
+	\begin{block}{R Code}
+		\begin{verbatim}
+			binom_large <- rbinom(n = 1000, size = 20, prob = 0.3)
+			hist(binom_large, main = "Binomial(20, 0.3)",
+			col = "lightblue", xlab = "Number of successes")
+		\end{verbatim}
+	\end{block}
+\end{frame}
+
+	
+	% --- Negative Binomial Distribution: Syntax and Parameters ---
+	\section{Negative Binomial Distribution}
+	\begin{frame}{Negative Binomial Distribution}
+		\begin{block}{Function Syntax}
+			\texttt{rnbinom(n, size, prob)}
+		\end{block}
+		
+		\begin{block}{Arguments}
+			\begin{itemize}
+				\item \texttt{n} -- number of random values to generate
+				\item \texttt{size} -- target number of successes (often denoted $r$)
+				\item \texttt{prob} -- probability of success in each trial
+			\end{itemize}
+		\end{block}
+	\end{frame}
+	
+	% --- Negative Binomial Distribution: Example ---
+	\begin{frame}[fragile]{Example}
+		\begin{block}{R Code}
+			\begin{verbatim}
+				# Simulate 10 random draws from Negative Binomial(r=5, p=0.4)
+				nbinom_samples <- rnbinom(n = 10, size = 5, prob = 0.4)
+				nbinom_samples
+				
+				# Empirical mean of simulated values
+				mean(nbinom_samples)
+				
+				# Theoretical mean
+				5 * (1 - 0.4) / 0.4
+				
+				# Theoretical variance
+				5 * (1 - 0.4) / (0.4^2)
+			\end{verbatim}
+		\end{block}
+	\end{frame}
+	
+	% --- Negative Binomial Distribution: Lab Exercise ---
+	\begin{frame}{Lab Exercise}
+		\begin{block}{Tasks}
+			\begin{enumerate}
+				\item Simulate 1000 random draws from Negative Binomial(5, 0.4).
+				\item Compute empirical mean and variance.
+				\item Compare with theoretical mean and variance.
+				\item Plot histogram of simulated values.
+			\end{enumerate}
+		\end{block}
+	\end{frame}
+	
+	% --- Negative Binomial Distribution: Solution ---
+	\begin{frame}[fragile]{Solution}
+		\begin{block}{R Code}
+			\begin{verbatim}
+				nbinom_large <- rnbinom(n = 1000, size = 5, prob = 0.4)
+				hist(nbinom_large, main = "Negative Binomial(5, 0.4)",
+				col = "lightgreen", xlab = "Number of failures")
+			\end{verbatim}
+		\end{block}
+	\end{frame}
+	
+	
+	
+	% --- Poisson Distribution: Syntax and Parameters ---
+	\section{Poisson Distribution}
+	\begin{frame}{Poisson Distribution}
+		\begin{block}{Function Syntax}
+			\texttt{rpois(n, lambda)}
+		\end{block}
+		
+		\begin{block}{Arguments}
+			\begin{itemize}
+				\item \texttt{n} -- number of random values to generate
+				\item \texttt{lambda} -- mean (and variance) of the Poisson distribution,
+				representing the expected number of events in a fixed interval
+			\end{itemize}
+		\end{block}
+	\end{frame}
+	
+	% --- Poisson Distribution: Example ---
+	\begin{frame}[fragile]{Example}
+		\begin{block}{R Code}
+			\begin{verbatim}
+				# Simulate 10 random draws from Poisson(lambda=2.5)
+				pois_samples <- rpois(n = 10, lambda = 2.5)
+				pois_samples
+				
+				# Empirical mean of simulated values
+				mean(pois_samples)
+				
+				# Theoretical mean
+				2.5
+				
+				# Theoretical variance
+				2.5
+			\end{verbatim}
+		\end{block}
+	\end{frame}
+	
+	% --- Poisson Distribution: Lab Exercise ---
+	\begin{frame}{Lab Exercise}
+		\begin{block}{Tasks}
+			\begin{enumerate}
+				\item Simulate 1000 random draws from Poisson(2.5).
+				\item Compute empirical mean and variance.
+				\item Compare with theoretical mean and variance.
+				\item Plot histogram of simulated values.
+			\end{enumerate}
+		\end{block}
+	\end{frame}
+	
+	% --- Poisson Distribution: Solution ---
+	\begin{frame}[fragile]{Solution}
+		\begin{block}{R Code}
+			\begin{verbatim}
+				pois_large <- rpois(n = 1000, lambda = 2.5)
+				hist(pois_large, main = "Poisson(2.5)",
+				col = "lightcoral", xlab = "Number of events")
+			\end{verbatim}
+		\end{block}
+	\end{frame}
+	
+	
+	% --- Hands-On Lab Extension ---
+	\section{Hands-On Lab Extension}
+	\begin{frame}{Lab Activity}
+		\begin{block}{Tasks}
+			\begin{enumerate}
+				\item Simulate 1000 random draws from each distribution:
+				\begin{itemize}
+					\item Binomial(20, 0.3)
+					\item Negative Binomial(5, 0.4)
+					\item Poisson(2.5)
+				\end{itemize}
+				\item Compute empirical mean and variance for each.
+				\item Compare with theoretical mean and variance.
+				\item Plot histograms side-by-side to visualize differences.
+			\end{enumerate}
+		\end{block}
+	\end{frame}
+	
+	% --- Hands-On Lab Extension: Solution ---
+	\begin{frame}[fragile]{Solution}
+		\begin{block}{R Code}
+			\begin{verbatim}
+				# Binomial(20, 0.3)
+				binom_large <- rbinom(1000, size = 20, prob = 0.3)
+				mean(binom_large); var(binom_large)
+				
+				# Negative Binomial(5, 0.4)
+				nbinom_large <- rnbinom(1000, size = 5, prob = 0.4)
+				mean(nbinom_large); var(nbinom_large)
+				
+				# Poisson(2.5)
+				pois_large <- rpois(1000, lambda = 2.5)
+				mean(pois_large); var(pois_large)
+				\end{verbatim}
+		\end{block}
+	\end{frame}
+	
+	
+	\begin{frame}[fragile]{Solution}
+		\begin{block}{R Code - continuation}
+			\begin{verbatim}
+				# Plot histograms
+				par(mfrow = c(1,3))  # 3 plots side by side
+				hist(binom_large, main="Binomial(20,0.3)", 
+				col="lightblue")
+				hist(nbinom_large, main="NegBin(5,0.4)", 
+				col="lightgreen")
+				hist(pois_large, main="Poisson(2.5)", 
+				col="lightcoral")
+			\end{verbatim}
+		\end{block}
+	\end{frame}
+	
+	
+	\section{Actuarial Lab Problem: Claim Frequency Modeling}
+	\begin{frame}{Example}
+		\begin{block}{Real Problem}
+			An insurance company is analyzing claim counts for a portfolio of motor insurance policies. 
+			They want to understand different ways of modeling the number of claims.
+		\end{block}
+	\end{frame}
+	
+	% --- Binomial Model ---
+	\begin{frame}{Binomial Model (Fixed Portfolio)}
+		\begin{block}{Setup}
+			\begin{itemize}
+				\item Company insures 20 policyholders.
+				\item Each policyholder has a 30\% chance of filing a claim in a year.
+			\end{itemize}
+		\end{block}
+		
+		\begin{block}{Task}
+			\begin{enumerate}
+				\item Simulate 1000 years of claim counts using \texttt{rbinom}.
+				\item Compare empirical mean/variance with theoretical values.
+			\end{enumerate}
+		\end{block}
+	\end{frame}
+	
+	% --- Negative Binomial Model ---
+	\begin{frame}{Negative Binomial Model (Waiting for Claims)}
+		\begin{block}{Setup}
+			\begin{itemize}
+				\item Company wants to know how many non-claim years (failures) occur before 5 claims are observed.
+				\item Probability of a claim in a year is 40\%.
+			\end{itemize}
+		\end{block}
+		
+		\begin{block}{Task}
+			\begin{enumerate}
+				\item Simulate 1000 scenarios using \texttt{rnbinom}.
+				\item Compute empirical mean/variance and compare with theory.
+			\end{enumerate}
+		\end{block}
+	\end{frame}
+	
+	% --- Poisson Model ---
+	\begin{frame}{Poisson Model (Rare Events Approximation)}
+		\begin{block}{Setup}
+			\begin{itemize}
+				\item Larger portfolio: claims are rare but spread across many policyholders.
+				\item Expected number of claims per year is 2.5.
+			\end{itemize}
+		\end{block}
+		
+		\begin{block}{Task}
+			\begin{enumerate}
+				\item Simulate 1000 years of claim counts using \texttt{rpois}.
+				\item Compare empirical mean/variance with theoretical values.
+			\end{enumerate}
+		\end{block}
+	\end{frame}
+	
+	
+	
+	% --- Binomial Solution ---
+	\begin{frame}[fragile]{Solution: Binomial Model}
+		\begin{block}{R Code}
+			\begin{verbatim}
+				# Simulate 1000 years of claim counts
+				binom_large <- rbinom(n = 1000, size = 20, prob = 0.3)
+				
+				# Empirical mean and variance
+				mean(binom_large)
+				var(binom_large)
+				
+				# Theoretical mean and variance
+				20 * 0.3
+				20 * 0.3 * (1 - 0.3)
+				
+				# Histogram
+				hist(binom_large, main = "Binomial(20, 0.3)",
+				col = "lightblue", xlab = "Number of claims")
+			\end{verbatim}
+		\end{block}
+	\end{frame}
+	
+	% --- Negative Binomial Solution ---
+	\begin{frame}[fragile]{Solution: Negative Binomial Model}
+		\begin{block}{R Code}
+			\begin{verbatim}
+				# Simulate 1000 scenarios
+				nbinom_large <- rnbinom(n = 1000, size = 5, prob = 0.4)
+				
+				# Empirical mean and variance
+				mean(nbinom_large)
+				var(nbinom_large)
+				
+				# Theoretical mean and variance
+				5 * (1 - 0.4) / 0.4
+				5 * (1 - 0.4) / (0.4^2)
+				
+				# Histogram
+				hist(nbinom_large, main = "Negative Binomial(5, 0.4)",
+				col = "lightgreen", xlab = "Number of failures")
+			\end{verbatim}
+		\end{block}
+	\end{frame}
+	
+	% --- Poisson Solution ---
+	\begin{frame}[fragile]{Solution: Poisson Model}
+		\begin{block}{R Code}
+			\begin{verbatim}
+				# Simulate 1000 years of claim counts
+				pois_large <- rpois(n = 1000, lambda = 2.5)
+				
+				# Empirical mean and variance
+				mean(pois_large)
+				var(pois_large)
+				
+				# Theoretical mean and variance
+				2.5
+				2.5
+				
+				# Histogram
+				hist(pois_large, main = "Poisson(2.5)",
+				col = "lightcoral", xlab = "Number of claims")
+			\end{verbatim}
+		\end{block}
+	\end{frame}
+	
+	
+\begin{frame}[fragile]{Decision Rule}
+	\begin{block}{R Code}
+		\begin{verbatim}
+			# By comparing empirical mean/variance with theoretical 
+			# values, the company sees how each distribution 
+			# behaves and which assumptions fit their data best.
+			
+			# If variance \approx mean -> Poisson fits.
+			# If variance < mean -> Binomial fits.
+			# If variance > mean -> Negative Binomial fits.
+		\end{verbatim}
+	\end{block}
+\end{frame}
+
+	
+\begin{frame}{References}
+	\begin{itemize}
+		\item Robert, C. P., \& Casella, G. (2010). \textit{Introducing Monte Carlo methods with R}. Springer.
+		\item ChatGPT
+	\end{itemize}
+\end{frame}
+
+	
+	
+\end{document}
